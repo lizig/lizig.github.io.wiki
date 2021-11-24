@@ -244,10 +244,15 @@ https://support.huaweicloud.com/instg-kunpengcpfs/kunpengkvm_03_0004.html
 
 `# virsh edit kvm01`
 
-`<graphics type='vnc' port='-1' autoport='yes' listen='0.0.0.0'>  `
-    
-  `<listen type='address' address='0.0.0.0'/>     `
-  
-`</graphics>`
+    `<input type='tablet' bus='usb'>`
+      `<address type='usb' bus='0' port='1'/>`
+    `</input>`
+    `<input type='keyboard' bus='usb'>`
+      `<address type='usb' bus='0' port='2'/>`
+    `</input>`
+    `<graphics type='vnc' port='-1' autoport='yes' listen='0.0.0.0'>`
+      `<listen type='address' address='0.0.0.0'/>`
+    `</graphics>`
+
 
 
