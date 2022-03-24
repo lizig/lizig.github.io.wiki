@@ -223,6 +223,7 @@ linux系统下如何彻底删除清理kvm虚拟机。比如我们创建了一个
 使用命令（virsh edit 虚拟机名称）
 找到光驱所在配置文件位置
 添加以下没有的字段，然后保存退出，代码如下：
+
 <disk type='file' device='cdrom'>
       <driver name='qemu' type='raw'/>
       <source file='需要加载的文件的绝对路径加上文件名称'/>
@@ -230,18 +231,27 @@ linux系统下如何彻底删除清理kvm虚拟机。比如我们创建了一个
       <readonly/>
       <address type='drive' controller='0' bus='0' target='0' unit='0'/>
 </disk>
-设置开启使用光盘启动，在对应位置添加如下代码：
-在该位置（<nvram>/var/lib/libvirt/qemu/nvram/wangwei_VARS.fd</nvram>）下，添加代码
-<boot dev='cdrom'/>    然后保存退出，重启虚拟机，即可进入光盘文件
+
+设置开启使用光盘启动：
+
+在该位置（<nvram>/var/lib/libvirt/qemu/nvram/wangwei_VARS.fd</nvram>）下
+
+添加代码  <boot dev='cdrom'/>
+
+然后保存退出，重启虚拟机，即可进入光盘文件
 
 10.9：设置虚拟机开机自启或禁用开机自启
+
 开机自启：virsh autostart 虚拟机名称
+
 关闭开机自启：virsh autostart --disable 虚拟机名称
 
 11、部署vnc，方便系统安装
 
 参考文档连接：
+
 http://digitalchina.com/show-55-88-1.html#KVM_2_8
+
 https://support.huaweicloud.com/instg-kunpengcpfs/kunpengkvm_03_0004.html
 
 按 ctrl+] 组合键退出virsh console
