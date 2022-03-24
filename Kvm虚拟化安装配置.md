@@ -225,11 +225,17 @@ linux系统下如何彻底删除清理kvm虚拟机。比如我们创建了一个
 添加以下没有的字段，然后保存退出，代码如下：
 
 `<disk type='file' device='cdrom'>`
+
       `<driver name='qemu' type='raw'/>`
+
       `<source file='需要加载的文件的绝对路径加上文件名称'/>`
+
       `<target dev='sda' bus='scsi'/>`
+
       `<readonly/>`
+
       `<address type='drive' controller='0' bus='0' target='0' unit='0'/>`
+
 `</disk>`
 
 设置开启使用光盘启动：
