@@ -177,11 +177,16 @@ KVM实现了CPU和内存的虚拟化，但KVM并不能模拟其他设备，还�
 
 `virt-install --name=kylin1 --vcpus=4 --ram=8192  --disk path=/home/kvm/images/kylin01.img,format=qcow2,size=50,bus=virtio --cdrom /ISO/Kylin-Server-10-SP1-Release-Build04-20200711-arm64.iso --network bridge=br0,model=virtio --force  --autostart --graphics vnc,listen=0.0.0.0 --noautoconsole`
 10.5、安装虚拟机的系统
+1、使用命令查看相关端口号，命令如下：
+ps -ef |grep 虚拟机名称         ：主要是为了找到进程id
+netstat -tpl | grep  进程id   列出vnc链接端口
+使用vnc直接连接，链接格式为：宿主机IP:vnc端口号
 
-跟平常一样正常安装，参考连接：https://support.huaweicloud.com/instg-kunpengcpfs/kunpengkvm_03_0010.html
+参考连接：https://support.huaweicloud.com/instg-kunpengcpfs/kunpengkvm_03_0010.html
 10.6、克隆虚拟机
 
 参考链接：https://support.huaweicloud.com/instg-kunpengcpfs/kunpengkvm_03_0012.html
+
 10.7、删除kvm虚拟机
 
 linux系统下如何彻底删除清理kvm虚拟机。比如我们创建了一个linux65虚拟机，现在不用了，想要删除下，下边简单说下步骤：  
@@ -214,12 +219,23 @@ linux系统下如何彻底删除清理kvm虚拟机。比如我们创建了一个
 
 `echo -e "KVM host list is:\n `virsh list --all`"`
 
+10.8：添加光驱
+使用命令（virsh edit 虚拟机名称）
+找到光驱所在配置文件位置
+添加以下没有的字段，然后保存退出，代码如下：
+<disk type='file' device='cdrom'>
+      <driver name='qemu' type='raw'/>
+      <source file='需要加载的文件的绝对路径加上文件名称'/>
+      <target dev='sda' bus='scsi'/>
+      <readonly/>
+      <address type='drive' controller='0' bus='0' target='0' unit='0'/>
+</disk>
+设置开启使用光盘启动，在对应位置添加如下代码：
+在该位置（<nvram>/var/lib/libvirt/qemu/nvram/wangwei_VARS.fd</nvram>）下，添加代码
+<boot dev='cdrom'/>    然后保存退出，重启虚拟机，即可进入光盘文件
+
+
 11、部署vnc，方便系统安装
-
-
-
-
-
 
 
 参考文档连接：
