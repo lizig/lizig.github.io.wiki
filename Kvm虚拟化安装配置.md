@@ -224,19 +224,19 @@ linux系统下如何彻底删除清理kvm虚拟机。比如我们创建了一个
 找到光驱所在配置文件位置
 添加以下没有的字段，然后保存退出，代码如下：
 
-<disk type='file' device='cdrom'>
-      <driver name='qemu' type='raw'/>
-      <source file='需要加载的文件的绝对路径加上文件名称'/>
-      <target dev='sda' bus='scsi'/>
-      <readonly/>
-      <address type='drive' controller='0' bus='0' target='0' unit='0'/>
-</disk>
+`<disk type='file' device='cdrom'>`
+      `<driver name='qemu' type='raw'/>`
+      `<source file='需要加载的文件的绝对路径加上文件名称'/>`
+      `<target dev='sda' bus='scsi'/>`
+      `<readonly/>`
+      `<address type='drive' controller='0' bus='0' target='0' unit='0'/>`
+`</disk>`
 
 设置开启使用光盘启动：
 
-在该位置（<nvram>/var/lib/libvirt/qemu/nvram/wangwei_VARS.fd</nvram>）下
+在该位置（`<nvram>/var/lib/libvirt/qemu/nvram/wangwei_VARS.fd</nvram>`）下
 
-添加代码  <boot dev='cdrom'/>
+添加代码  `<boot dev='cdrom'/>`
 
 然后保存退出，重启虚拟机，即可进入光盘文件
 
